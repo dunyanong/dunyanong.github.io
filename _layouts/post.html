@@ -1,0 +1,79 @@
+---
+layout: default
+---
+{% assign lead = page.lead | default: page.image %}
+{% assign toc = content | headings %}
+{% assign category = page.categories | first %}
+<article class="post">
+  <header class="wrap post-head">
+    <p class="eyebrow"><a href="{{ '/categories/' | append: category | downcase | append: '/' | relative_url }}">{{ category }}</a></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
+    <p class="post-meta">
+      <span>By {{ site.social.name }}</span>
+      <span>Posted <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%b %-d, %Y' }}</time></span>
+      {% if page.last_modified_at and page.last_modified_at != page.date %}
+        <span>Updated <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: '%b %-d, %Y' }}</time></span>
+      {% endif %}
+      <span>{{ content | reading_minutes }} min read</span>
+    </p>
+  </header>
+
+  {% if lead %}
+    <figure class="wrap post-lead{% if lead.contain %} post-lead-contain{% endif %}">
+      {% if lead.video %}
+        <video src="{{ lead.video | relative_url }}" poster="{{ lead.path | relative_url }}" data-autoplay muted loop playsinline preload="none" aria-label="{{ lead.alt | escape }}"></video>
+      {% else %}
+        <img src="{{ lead.path | relative_url }}" alt="{{ lead.alt | escape }}" sizes="(min-width: 1040px) 960px, 94vw" data-eager>
+      {% endif %}
+      {% if lead.alt %}<figcaption>{{ lead.alt }}</figcaption>{% endif %}
+    </figure>
+  {% endif %}
+
+  {% if page.facts %}
+    <dl class="wrap facts">
+      {% for f in page.facts %}
+        <div><dt>{{ f.label }}</dt><dd>{{ f.value | inline_md }}</dd></div>
+      {% endfor %}
+    </dl>
+  {% endif %}
+
+  <div class="wrap post-grid">
+    {% if toc.size > 2 %}{% include toc.html items=toc %}{% endif %}
+    <div class="prose">
+      {{ content }}
+
+      <footer class="post-foot">
+        {% if page.tags.size > 0 %}
+          <ul class="tags" aria-label="Tags">
+            {% for tag in page.tags %}
+              <li><a href="{{ '/tags/' | append: tag | append: '/' | relative_url }}">{{ tag }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        <div class="post-foot-row">
+          <p>Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+          <div class="share">
+            <button class="btn btn-small" type="button" data-copy-link>{% include icon.html name="link" %}<span>Copy link</span></button>
+            <button class="btn btn-small" type="button" data-share hidden>{% include icon.html name="share" %}<span>Share</span></button>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+</article>
+
+{% assign related = site.posts | related_to: page, 2 %}
+{% if related.size > 0 %}
+  <section class="wrap section related" aria-labelledby="related-title">
+    <h2 id="related-title">More work</h2>
+    <div class="related-grid">
+      {% for post in related %}{% include post-row.html post=post stacked=true %}{% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<nav class="wrap post-nav" aria-label="Post navigation">
+  {% if page.previous %}<a href="{{ page.previous.url | relative_url }}" rel="prev"><span>Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+  {% if page.next %}<a href="{{ page.next.url | relative_url }}" rel="next"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+</nav>

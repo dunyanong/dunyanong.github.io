@@ -1,0 +1,8 @@
+<dialog class="search" id="search" aria-label="Search">
+  <form method="dialog" class="search-bar" role="search">
+    {% include icon.html name="search" %}
+    <input type="search" id="search-input" placeholder="Search write-ups" aria-label="Search write-ups" autocomplete="off" spellcheck="false">
+    <button class="icon-btn" value="close" aria-label="Close search">{% include icon.html name="close" %}</button>
+  </form>
+  <div class="search-results" id="search-results" data-index="{{ '/assets/js/data/search.json' | relative_url }}" aria-live="polite"></div>
+</dialog>

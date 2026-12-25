@@ -1,0 +1,35 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <p class="footer-name">{{ site.title }}</p>
+        <p>{{ site.tagline }}</p>
+        <p><a href="mailto:{{ site.social.email }}">{{ site.social.email }}</a></p>
+      </div>
+      <nav aria-label="Site">
+        <h2>Site</h2>
+        <ul>
+          {% for tab in site.tabs %}<li><a href="{{ tab.url | relative_url }}">{{ tab.title }}</a></li>{% endfor %}
+          <li><a href="{{ '/assets/files/ong_dun_yan_cv.pdf' | relative_url }}">CV (PDF)</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Elsewhere">
+        <h2>Elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/{{ site.github.username }}" rel="me">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/dunyan/" rel="me">LinkedIn</a></li>
+          <li><a href="https://scholar.google.com/citations?user=GgQpu5EAAAAJ" rel="me">Google Scholar</a></li>
+          <li><a href="{{ '/feed.xml' | relative_url }}">RSS</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Browse writing">
+        <h2>Browse</h2>
+        <ul>
+          <li><a href="{{ '/categories/' | relative_url }}">Categories</a></li>
+          <li><a href="{{ '/tags/' | relative_url }}">Tags</a></li>
+        </ul>
+      </nav>
+    </div>
+    <p class="footer-legal">© {{ 'now' | date: '%Y' }} {{ site.social.name }}. Writing and images under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </div>
+</footer>

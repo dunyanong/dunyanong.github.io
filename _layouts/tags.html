@@ -1,0 +1,11 @@
+---
+layout: page
+---
+{% assign names = '' | split: '' %}
+{% for t in site.tags %}{% assign names = names | push: t[0] %}{% endfor %}
+{% assign names = names | sort_natural %}
+<ul class="tags tags-large">
+  {% for t in names %}
+    <li><a href="{{ '/tags/' | append: t | append: '/' | relative_url }}">{{ t }} <span>{{ site.tags[t].size }}</span></a></li>
+  {% endfor %}
+</ul>

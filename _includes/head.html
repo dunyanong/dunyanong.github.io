@@ -1,0 +1,43 @@
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+  <title>{% if page.seo_title %}{{ page.seo_title }}{% elsif page.layout == 'home' %}{{ site.title }}{% else %}{{ page.title }} | {{ site.title }}{% endif %}</title>
+
+  {% comment %} Pages without their own `image` share the site-wide one. {% endcomment %}
+  {% capture seo_tags %}{% seo title=false %}{% endcapture %}
+  {% unless page.image %}
+    {% assign share = site.social_preview_image | absolute_url %}
+    {% capture card %}<meta property="og:image" content="{{ share }}" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta property="twitter:image" content="{{ share }}" />{% endcapture %}
+    {% assign seo_tags = seo_tags | replace: '<meta name="twitter:card" content="summary" />', card %}
+  {% endunless %}
+  {{ seo_tags }}
+
+  <script>
+    // Set the saved theme before anything is painted.
+    try { var t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+  <link rel="preload" href="{{ '/assets/fonts/geist-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+  <script defer src="{{ '/assets/js/site.js' | relative_url }}"></script>
+  {% if page.math %}
+    <script>MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']], tags: 'ams' } };</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-chtml.js" crossorigin="anonymous"></script>
+  {% endif %}
+
+  {% comment %} Raise ?v= after changing the icons, because browsers cache them for a long time. {% endcomment %}
+  <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="16x16 32x32 48x48">
+  <link rel="icon" type="image/png" href="{{ '/assets/img/favicons/favicon-96x96.png' | relative_url }}?v=2" sizes="96x96">
+  <link rel="icon" type="image/svg+xml" href="{{ '/assets/img/favicons/favicon.svg' | relative_url }}?v=2" sizes="any">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/img/favicons/apple-touch-icon.png' | relative_url }}?v=2">
+  <link rel="manifest" href="{{ '/assets/img/favicons/site.webmanifest' | relative_url }}?v=2">
+  <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
+
+  {% include metadata-hook.html %}
+</head>

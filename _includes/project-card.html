@@ -1,0 +1,33 @@
+{%- comment -%}
+  One project as a row: image left, text right (stacked on phones). Params:
+    project  an item from _data/projects.yml. Optional: repo, post, link + link_label, metric, image,
+             no_code (hides "Code private"),
+             video + poster (silent loop in place of the image), diagram (white drawing: inverted in the dark theme)
+{%- endcomment -%}
+{%- assign p = include.project -%}
+{%- assign main_link = p.post | default: p.repo | default: p.link -%}
+<article class="project">
+  {% if p.video or p.image %}
+  <div class="row-media{% if p.diagram %} media-contain{% endif %}">
+    {% if p.video %}
+      <video{% if p.diagram %} class="is-diagram"{% endif %} src="{{ p.video | relative_url }}" poster="{{ p.poster | relative_url }}" data-autoplay muted loop playsinline preload="none" aria-label="{{ p.name | escape }}"></video>
+    {% elsif p.image %}
+      <img{% if p.diagram %} class="is-diagram"{% endif %} src="{{ p.image | relative_url }}" alt="{{ p.image_alt | default: p.name | escape }}" sizes="(min-width: 640px) 240px, 92vw">
+    {% endif %}
+  </div>
+  {% endif %}
+  <div class="row-text">
+    <h3>{% if main_link %}<a href="{% if main_link contains '://' %}{{ main_link }}{% else %}{{ main_link | relative_url }}{% endif %}">{{ p.name }}</a>{% else %}{{ p.name }}{% endif %}</h3>
+    {% if p.metric %}<p class="row-result">{{ p.metric }}</p>{% endif %}
+    <p>{{ p.summary }}</p>
+    <div class="row-meta">
+      <span>{{ p.stack | join: ' · ' }}</span>
+      <p class="row-links">
+        {% if p.post %}<a href="{{ p.post | relative_url }}" aria-label="Write-up: {{ p.name | escape }}">Write-up{% include icon.html name="chevron" %}</a>{% endif %}
+        {% if p.repo %}<a href="{{ p.repo }}" aria-label="Code: {{ p.name | escape }}">Code{% include icon.html name="external" %}</a>{% endif %}
+        {% if p.link %}<a href="{{ p.link }}">{{ p.link_label | default: 'Link' }}{% include icon.html name="external" %}</a>{% endif %}
+        {% if p.repo == nil and p.link == nil and p.no_code != true %}<span>Code private</span>{% endif %}
+      </p>
+    </div>
+  </div>
+</article>

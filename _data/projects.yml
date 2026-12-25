@@ -1,0 +1,166 @@
+# Projects grouped by theme. Projects without `repo` or `link` render as "Code private" (`no_code: true` hides that).
+# `featured: true` also puts a project on the home page. `metric` is a short result line.
+# Projects without an image or video show as text only.
+# `diagram: true` marks white drawings, which are fitted instead of cropped and inverted in the dark theme.
+- theme: Research
+  items:
+    - name: "VADER: Multi-Robot Navigation in Unknown Environments"
+      metric: "Ongoing research"
+      summary: "Decentralized navigation for robot teams in unknown environments. First-author paper, under review."
+      stack: [C++, ROS, Multi-Robot]
+      video: /assets/img/projects/vader/warehouse-4-robots-card.mp4
+      poster: /assets/img/projects/vader/warehouse-4-robots-poster.jpg
+    - name: VADER on the Robotarium
+      metric: "Ongoing research"
+      summary: "Real-robot experiments on Georgia Tech's Robotarium."
+      stack: [Python, Multi-Robot, Real Robots]
+      video: /assets/img/projects/vader/robotarium-8-robots-card.mp4
+      poster: /assets/img/projects/vader/robotarium-8-robots-poster.jpg
+    - name: "ST-AVL: Gaze Attention Grounding"
+      metric: "No wearables"
+      summary: "Toy project with Dr. Shenghai Yuan: which object is a person looking at, from two cheap cameras and no wearables? A Bayesian filter over a 3D voxel grid that answers grounded, uncertain or no attention."
+      stack: [C++, Python, ROS 2, Gaze Estimation]
+      post: /posts/st-avl-gaze-grounding/
+      featured: true
+      video: /assets/img/projects/st-avl/belief-grid.mp4
+      poster: /assets/img/projects/st-avl/belief-grid.jpg
+
+- theme: ICRA BARN Challenge 2026
+  short: BARN Challenge
+  items:
+    - name: NMPC Navigation Stack
+      metric: "3rd · ICRA 2026 final"
+      summary: "Nonlinear MPC in acados that handles static walls and tracked moving obstacles in one optimisation. 3rd in the physical finals at ICRA 2026, Vienna."
+      stack: [C++, acados, ROS, Optimal Control]
+      repo: https://github.com/Team-Robo/core-mode_switching_mpc_2026
+      post: /posts/barn-2026/
+      image: /assets/img/projects/barn2026/jackal-in-course.jpg
+      featured: true
+      image_alt: Clearpath Jackal inside a cardboard obstacle course at ICRA 2026
+    - name: Visibility-Graph Global Planner
+      summary: "Brings CMU's FAR Planner (Fan Yang et al.) to move_base: it outlines obstacles as polygons, links the corners that can see each other and finds a short route, even in unknown maps. I built the plugin, the costmap windowing and the MPC integration."
+      stack: [C++, ROS, Visibility Graphs]
+      repo: https://github.com/Team-Robo/public-nav-far-planner
+      post: /posts/barn-2026/
+      video: /assets/img/projects/barn2026/far-planner-card.mp4
+      poster: /assets/img/projects/barn2026/far-planner-poster.jpg
+    - name: Dynamic Obstacle Tracker
+      summary: "Tracks moving obstacles from a 2D laser scan. I added the filter that ignores walls that only seem to move, so the robot doesn't swerve around phantoms. Built with the team on the open-source obstacle_detector."
+      stack: [C++, ROS, 2D LiDAR, Tracking]
+      repo: https://github.com/Team-Robo/perc-obstacle_detector
+      post: /posts/barn-2026/
+      image: /assets/img/projects/barn2026/dynamic-avoidance.jpg
+      image_alt: Robot path bending around the predicted positions of a moving obstacle
+      diagram: true
+    - name: D* Lite Global Planner
+      summary: "When the map changes, D* Lite repairs its last route instead of starting over. Built on Luigi Palmieri's srl_dstar_lite plugin for move_base. I added the costmap cache, so only the cells that changed reach the planner. The clip is our planner code on BARN world 150, seeing only what a simulated laser has seen."
+      stack: [C++, ROS, Incremental Search]
+      repo: https://github.com/Team-Robo/nav-D_Lite
+      video: /assets/img/projects/barn2026/dstar-lite-card.mp4
+      poster: /assets/img/projects/barn2026/dstar-lite-poster.jpg
+
+- theme: "Embodied AI: RoboCup@Home 2027"
+  short: RoboCup@Home
+  items:
+    - name: Free-Seat Detection
+      metric: "CPU-only on Jetson"
+      summary: "Finds seats in 3D, remembers them while people hide them, and only offers a seat it is sure is free. CPU only, on the robot's Jetson Orin."
+      stack: [C++, ROS 2, YOLO, RGB-D]
+      repo: https://github.com/Team-Robo/public-perc-seating_detection
+      post: /posts/robocup-home/
+      image: /assets/img/projects/robocup/seat-detection-output.jpg
+      featured: true
+    - name: 6-DoF Object Pose via MAC Registration
+      metric: "CVPR'23 method"
+      summary: "Registers a known object against the live RealSense cloud with maximal-clique registration (CVPR'23). A quality gate rejects doubtful poses."
+      stack: [C++, ROS 2, PCL, Point Cloud Registration]
+      repo: https://github.com/Team-Robo/public-core-mac_registration
+      post: /posts/robocup-home/
+      video: /assets/img/projects/robocup/mac-registration.mp4
+      poster: /assets/img/projects/robocup/mac-registration-poster.jpg
+      featured: true
+      diagram: true
+    - name: Offline Speech Recognition
+      metric: "Fully offline"
+      summary: "Turns speech into text entirely on the robot: a four-microphone array, beamforming to cut the robot's own noise, voice detection and Whisper. It talks back offline too: I rewrote the team's text-to-speech in C++."
+      stack: [C++, ROS 2, Whisper, Beamforming]
+      repo: https://github.com/Team-Robo/public-audio-speech_input
+      post: /posts/robocup-home/
+      video: /assets/img/projects/robocup/speech-preview.mp4
+      poster: /assets/img/projects/robocup/speech-preview-poster.jpg
+      featured: true
+    - name: Self-Built Wheeled Humanoid
+      summary: "Hardware by Aqid, Jing Yang and the hardware team: our own robot, with a mecanum base, a vertical lift and two OpenArm arms, alongside the Galaxea R1 we develop on today."
+      stack: [CAD, Hardware]
+      post: /posts/robocup-home/
+      image: /assets/img/projects/robocup/custom-robot-openarm-cad.jpg
+    - name: L2CS Gaze Estimation
+      summary: "ROS 2 package that runs L2CS-Net on a webcam in real time. That's me in the clip: the box is the detected face, the red arrow is where it thinks I'm looking."
+      stack: [Python, ROS 2, PyTorch]
+      repo: https://github.com/Team-Robo/archived-perc-l2cs_gaze_perception
+      video: /assets/img/projects/robocup/l2cs-gaze-card.mp4
+      poster: /assets/img/projects/robocup/l2cs-gaze-poster.jpg
+
+- theme: "Autonomous Maritime Systems: RobotX 2026"
+  short: Maritime
+  items:
+    - name: Team Archimedes
+      summary: "NTU's RobotX team, building an autonomous surface vessel and drone. I contributed CAD of electrical components and YOLO perception, and presented the vehicles at an outreach event."
+      stack: [CAD, Python, ROS 2, YOLO]
+      image: /assets/img/projects/archimedes/outreach-booth.jpg
+      link: https://www.linkedin.com/posts/litzyuan_asv-uav-stem-ugcPost-7363427166555918336-nj4m/
+      link_label: Outreach post
+
+- theme: Industry
+  items:
+    - name: Camera Obstacle Detection (Hyundai)
+      metric: "~100% detection, 0 FP"
+      summary: "Covers 2D-LiDAR blind spots with a depth camera: nearly 100% detection, zero false positives, over 15 Hz on CPU."
+      stack: [RGB-D, SLAM, Nav2]
+      post: /posts/hyundai-camera-obstacle-detection/
+      image: /assets/img/projects/industry/hmgics-card.jpg
+      featured: true
+    - name: Robot Self-Occlusion Removal (A*STAR)
+      metric: "98.79% accuracy, 98% IoU"
+      summary: "PointNet segmentation that removes a UR16e arm from its own point cloud for human–robot collision avoidance: 98.79% accuracy, 98% IoU."
+      stack: [PyTorch, PointNet, PCL, ROS]
+      post: /posts/astar-occlusion-removal/
+      image: /assets/img/projects/industry/astar-card.jpg
+
+- theme: Hardware & Electronics
+  short: Hardware
+  items:
+    - name: Automatic Volume Control Amplifier
+      metric: "Closed loop on STM32"
+      summary: "A three-stage audio amplifier on a breadboard that holds its own volume. An STM32 reads the output level and adjusts the gain. I built, measured, programmed and debugged it with my project group."
+      stack: [Analog Circuits, STM32, MicroPython, Oscilloscope]
+      post: /posts/automatic-volume-control-amplifier/
+      no_code: true
+      image: /assets/img/projects/hardware/avc-amplifier-card.jpg
+      image_alt: Audio amplifier circuit on a breadboard, wired to a green controller board and a speaker
+      featured: true
+    - name: Wireless Motor Drive (URECA)
+      summary: "A simulated inductive wireless power link driving a PMSM with SPWM control. President's Research Scholar."
+      stack: [Power Electronics, Motor Control]
+      post: /posts/ureca-research/
+      image: /assets/img/projects/ureca/stator-current.jpg
+      image_alt: Simulated three-phase motor current settling into steady sine waves
+      diagram: true
+
+- theme: Earlier Projects
+  items:
+    - name: Conflict-Based Search in C++
+      summary: "Multi-agent path finding from scratch: Dijkstra, A*, space-time A*, CBS, MovingAI benchmark parsers and OpenCV animation."
+      stack: [C++, OpenCV, Search]
+      repo: https://github.com/dunyanong/conflict-based-search
+      post: /posts/multi-agent-path-finding/
+      video: /assets/img/projects/cbs/arena-card.mp4
+      poster: /assets/img/projects/cbs/arena-card-poster.jpg
+      diagram: true
+    - name: Frontier-Based Exploration
+      summary: "Exploration of unknown maps in ROS, built without the navigation stack: OctoMap, frontier clustering, A* and fallback behaviours."
+      stack: [C++, ROS, OctoMap]
+      repo: https://github.com/dunyanong/exploration-preresearch
+      post: /posts/autonomous-exploration/
+      image: /assets/img/projects/exploration/exploration-rviz.jpg
+      diagram: true

@@ -1,0 +1,13 @@
+{%- comment -%} One write-up in a list. Params: post, stacked (true = image above text) {%- endcomment -%}
+{%- assign p = include.post -%}
+{%- assign thumb = p.thumb | default: p.lead | default: p.image -%}
+<article class="post-row{% if include.stacked %} post-row-stacked{% endif %}">
+  <div class="post-row-media{% if thumb.contain %} media-contain{% endif %}">
+    {% if thumb %}<img src="{{ thumb.path | relative_url }}" alt="" sizes="{% if include.stacked %}(min-width: 760px) 540px, 92vw{% else %}(min-width: 760px) 260px, 92vw{% endif %}">{% endif %}
+  </div>
+  <div class="post-row-text">
+    <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
+    <p>{{ p.description }}</p>
+    <p class="post-row-meta"><time datetime="{{ p.date | date_to_xmlschema }}">{{ p.date | date: '%-d %b %Y' }}</time><span>{{ p.categories | first }}</span></p>
+  </div>
+</article>

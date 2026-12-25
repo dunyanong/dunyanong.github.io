@@ -1,0 +1,10 @@
+<aside class="toc" aria-label="On this page">
+  <details open>
+    <summary>Contents</summary>
+    <ol>
+      {% for h in include.items %}
+        <li{% if h.level == 3 %} class="toc-sub"{% endif %}><a href="#{{ h.id }}">{{ h.text }}</a></li>
+      {% endfor %}
+    </ol>
+  </details>
+</aside>

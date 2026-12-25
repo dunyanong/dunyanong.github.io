@@ -1,0 +1,18 @@
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="nav-name" href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>{{ site.title }}</a>
+    <nav class="nav-links" id="nav-links" aria-label="Main">
+      {% for tab in site.tabs %}
+        <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>{{ tab.title }}</a>
+      {% endfor %}
+      <a href="{{ '/assets/files/ong_dun_yan_cv.pdf' | relative_url }}">CV</a>
+    </nav>
+    <div class="nav-tools">
+      <button class="icon-btn" type="button" data-search-open aria-label="Search">{% include icon.html name="search" %}</button>
+      <button class="icon-btn theme-btn" type="button" data-theme-toggle aria-label="Switch between light and dark">
+        {% include icon.html name="moon" %}{% include icon.html name="sun" %}
+      </button>
+      <button class="icon-btn menu-btn" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </div>
+</header>

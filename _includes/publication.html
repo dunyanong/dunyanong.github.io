@@ -1,0 +1,22 @@
+{%- comment -%}
+  One publication. Params: pub (an item from _data/publications.yml; optional venue_short, status, authors_short,
+  summary, post, and video: a silent loop shown instead of the image, which then serves as its poster)
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+<article class="pub">
+  <div class="row-media">
+    {% if pub.video %}
+      <video src="{{ pub.video | relative_url }}" poster="{{ pub.image | relative_url }}" data-autoplay muted loop playsinline preload="none" aria-label="{{ pub.image_alt | default: pub.title | escape }}"></video>
+    {% elsif pub.image %}
+      <img src="{{ pub.image | relative_url }}" alt="{{ pub.image_alt | default: pub.title | escape }}" sizes="(min-width: 640px) 240px, 92vw">
+    {% endif %}
+  </div>
+  <div class="row-text">
+    <p class="row-result">{{ pub.venue_short }}{% if pub.status %} · {{ pub.status }}{% endif %}</p>
+    <h3>{% if pub.post %}<a href="{{ pub.post | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
+    <p class="pub-authors">{{ pub.authors_short | default: pub.authors | inline_md }}</p>
+    <p class="pub-venue">{{ pub.venue }}</p>
+    {% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}
+    {% if pub.post %}<p class="row-links"><a href="{{ pub.post | relative_url }}">Read the write-up{% include icon.html name="chevron" %}</a></p>{% endif %}
+  </div>
+</article>

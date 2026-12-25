@@ -1,0 +1,9 @@
+---
+layout: page
+---
+{% assign categories = site.categories | sort %}
+<ul class="index-list">
+  {% for c in categories %}
+    <li><a href="{{ '/categories/' | append: c[0] | downcase | append: '/' | relative_url }}">{{ c[0] }}</a> <span>{{ c[1].size }}</span></li>
+  {% endfor %}
+</ul>

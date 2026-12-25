@@ -1,0 +1,19 @@
+---
+title: Experience
+description: "Dun Yan Ong's robotics experience: SJTU RAP Lab, Hyundai and A*STAR internships, NTU EEE, founder of Singapore's first RoboCup@Home team, BARN team lead."
+order: 2
+lede: "The full CV is also available as a [PDF](/assets/files/ong_dun_yan_cv.pdf)."
+---
+{% assign x = site.data.experience %}
+<section class="theme" aria-labelledby="research"><h2 id="research">Research &amp; Industry</h2>
+  {% for e in x.research %}{% include experience-entry.html entry=e %}{% endfor %}</section>
+<section class="theme" aria-labelledby="leadership"><h2 id="leadership">Competitions &amp; Leadership</h2>
+  {% for e in x.leadership %}{% include experience-entry.html entry=e %}{% endfor %}</section>
+<section class="theme" aria-labelledby="software"><h2 id="software">Software Engineering</h2>
+  {% for e in x.software %}{% include experience-entry.html entry=e %}{% endfor %}</section>
+<section class="theme" aria-labelledby="education"><h2 id="education">Education</h2>
+  {% for e in x.education %}{% include experience-entry.html entry=e %}{% endfor %}</section>
+<section class="theme" aria-labelledby="skills"><h2 id="skills">Skills</h2>
+  <dl class="skills">
+    {% for s in x.skills %}<div><dt>{{ s.label | escape }}</dt><dd>{{ s.items }}</dd></div>{% endfor %}
+  </dl></section>

@@ -1,0 +1,7 @@
+{%- comment -%} Loads YouTube only after a click. Params: id, title {%- endcomment -%}
+<div class="yt" data-youtube="{{ include.id }}">
+  <a href="https://www.youtube.com/watch?v={{ include.id }}" aria-label="Play video: {{ include.title | default: page.title | escape }}">
+    <img src="https://i.ytimg.com/vi/{{ include.id }}/hqdefault.jpg" alt="" width="480" height="360" loading="lazy" decoding="async">
+    <span class="yt-play">{% include icon.html name="play" %}</span>
+  </a>
+</div>

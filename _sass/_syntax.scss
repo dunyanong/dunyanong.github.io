@@ -1,0 +1,48 @@
+code {
+  padding: 0.12em 0.38em;
+  border-radius: 6px;
+  background: var(--code);
+  font: 0.875em / 1.5 var(--mono);
+}
+
+pre {
+  margin: 0;
+  padding: 1.15rem 1.35rem;
+  overflow-x: auto;
+  border-radius: var(--r-small);
+  background: var(--code);
+  line-height: 1.6;
+
+  code {
+    padding: 0;
+    background: none;
+  }
+}
+
+/* One quiet palette: weight and grey instead of colour */
+.highlight {
+  position: relative;
+
+  :is(.c, .c1, .cm, .cs, .cp) {
+    color: var(--muted);
+  }
+
+  :is(.k, .kd, .kt, .nt, .nf) {
+    font-weight: 600;
+  }
+
+  :is(.s, .s1, .s2, .m, .mi, .mf) {
+    color: var(--muted);
+  }
+}
+
+.copy-code {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--page);
+  font: 500 var(--t-caption) / 1.5 var(--sans);
+}

@@ -1,0 +1,93 @@
+# Site configuration.
+
+lang: en
+timezone: Asia/Singapore
+
+# ---- Identity and SEO (read by jekyll-seo-tag) ----
+
+title: Dun Yan Ong
+tagline: AI Research & Engineering · Robotics # footer and web manifest
+
+author:
+  name: Dun Yan Ong
+  url: https://dunyanong.github.io/
+
+description: >- # search-result snippet for pages without their own description
+  Dun Yan Ong (Ong Dun Yan): AI research and engineering, and robotics, at NTU Singapore
+  and the SJTU RAP Lab. Multi-robot systems, scene understanding, perception.
+
+url: "https://dunyanong.github.io" # no trailing slash
+baseurl: ""
+
+github:
+  username: dunyanong
+
+social:
+  name: Dun Yan Ong # default post author and footer copyright owner
+  email: ongd0017@e.ntu.edu.sg
+  links:
+    - https://www.linkedin.com/in/dunyan/
+    - https://github.com/dunyanong
+    - https://scholar.google.com/citations?user=GgQpu5EAAAAJ
+
+webmaster_verifications:
+  google: # Google Search Console verification code
+
+avatar: /assets/img/avatar.jpg
+social_preview_image: /assets/img/og/home.jpg # share image for pages without their own `image`
+
+# ---- Build (rarely changed) ----
+
+kramdown:
+  footnote_backlink: "&#8617;&#xfe0e;"
+  syntax_highlighter: rouge
+  syntax_highlighter_opts:
+    css_class: highlight
+    span:
+      line_numbers: false
+    block:
+      line_numbers: false
+
+collections:
+  tabs:
+    output: true
+    sort_by: order
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      permalink: /posts/:title/ # the slug after the date in the filename
+  - scope:
+      path: ""
+      type: tabs
+    values:
+      layout: page
+      permalink: /:title/
+      seo:
+        type: WebPage # not a blog post
+
+sass:
+  style: compressed
+  sourcemap: never
+
+exclude:
+  - "*.gem"
+  - "*.gemspec"
+  - tools
+  - vendor
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE
+
+jekyll-archives:
+  enabled: [categories, tags]
+  layouts:
+    category: category
+    tag: tag
+  permalinks:
+    tag: /tags/:name/
+    category: /categories/:name/

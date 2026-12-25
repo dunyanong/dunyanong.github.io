@@ -1,0 +1,15 @@
+---
+title: Projects
+description: "Robotics and hardware projects by Dun Yan Ong: multi-robot navigation, NMPC for the ICRA BARN Challenge, RoboCup@Home perception, SLAM and analog electronics."
+order: 1
+lede: "Most of this work was built with NTU's robotics teams for the ICRA BARN Challenge and for embodied AI at RoboCup@Home. Team repositories that are still private are marked as such."
+---
+<nav class="jump" aria-label="Project themes">
+  {% for group in site.data.projects %}<a href="#{{ group.theme | slugify }}">{{ group.short | default: group.theme }}</a>{% endfor %}
+</nav>
+{% for group in site.data.projects %}
+  <section class="theme" aria-labelledby="{{ group.theme | slugify }}">
+    <h2 id="{{ group.theme | slugify }}">{{ group.theme }}</h2>
+    {% for p in group.items %}{% include project-card.html project=p %}{% endfor %}
+  </section>
+{% endfor %}
