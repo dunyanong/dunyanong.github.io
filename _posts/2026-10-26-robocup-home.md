@@ -1,6 +1,7 @@
 ---
 title: "Embodied AI for RoboCup@Home 2027: Perception and Speech for a Home Robot"
-description: "Embodied AI for NTU's robot, qualified for RoboCup@Home 2027: free-seat detection, 6-DoF object pose with MAC registration, and offline Whisper speech."
+seo_title: "RoboCup@Home 2027: Robot Perception and Offline Speech in ROS 2 | Dun Yan Ong"
+description: "Singapore's first RoboCup@Home team, founded at NTU by Dun Yan Ong: free-seat detection, 6-DoF object pose with MAC registration, offline Whisper speech."
 date: 2026-10-26 12:00:00 +0800
 last_modified_at: 2026-12-25 12:00:00 +0800 # set by hand: the one-commit history hides edit dates
 categories: [Competitions]

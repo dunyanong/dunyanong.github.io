@@ -1,5 +1,6 @@
 ---
 title: "A*STAR ARTC: Removing a Robot Arm From Its Own Point Cloud"
+seo_title: "Removing a Robot Arm from Its Own Point Cloud with PointNet | Dun Yan Ong"
 description: "Removing a UR16e robot arm from its own point cloud with PointNet and forward kinematics at A*STAR ARTC: 98.79% accuracy, 98% IoU."
 date: 2025-08-15 12:00:00 +0800
 categories: [Industry]
@@ -29,3 +30,8 @@ To keep people safe around a robot arm, a camera watches the workspace. But the 
 ## Results
 
 - **98.79% test accuracy** and **98% IoU** for the segmentation model.
+
+## Related work
+
+- [Depth-camera obstacle detection for 2D-LiDAR blind spots](/posts/hyundai-camera-obstacle-detection/), from my internship at Hyundai.
+- [Free-seat detection and 6-DoF object pose from point clouds](/posts/robocup-home/), for our RoboCup@Home robot.

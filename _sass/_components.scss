@@ -746,3 +746,9 @@
     color: var(--text);
   }
 }
+
+// Plain text inside a page section (About on the home page, Research areas): lines up with its heading.
+.section > .prose,
+.theme > .prose {
+  margin-inline: 0;
+}

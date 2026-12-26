@@ -1,5 +1,6 @@
 ---
 title: "Hyundai: Camera Obstacle Detection for 2D-LiDAR Blind Spots"
+seo_title: "Depth-Camera Obstacle Detection for 2D-LiDAR Blind Spots | Dun Yan Ong"
 description: "Depth-camera obstacle detection covering 2D-LiDAR blind spots on mobile robots at Hyundai HMGICS: near-100% detection, zero false positives, >15 Hz on CPU."
 date: 2026-05-20 12:00:00 +0800
 categories: [Industry]
@@ -29,3 +30,8 @@ The mobile robots navigate with a 2D LiDAR, which only sees a single horizontal 
 
 - **Nearly 100% obstacle detection success with zero false positives** across different floor conditions.
 - **Over 15 Hz on CPU only.**
+
+## Related work
+
+- [Removing a robot arm from its own point cloud with PointNet](/posts/astar-occlusion-removal/), from my internship at A*STAR.
+- [NMPC navigation for the ICRA 2026 BARN Challenge](/posts/barn-2026/), which runs on a 2D LiDAR alone.

@@ -41,3 +41,8 @@ _CBS on a larger arena map. Agents wait or detour exactly where their paths woul
 ## Why it mattered
 
 CBS assumes the map is known and the plan is executed exactly. VADER drops both assumptions: robots discover the map as they go, and they only coordinate when they meet. That work still uses a CBS variant (CBS-AA) at its core, on a graph the robots build together.
+
+## Related work
+
+- [Frontier-based exploration in ROS](/posts/autonomous-exploration/): one robot exploring an unknown map.
+- [NMPC navigation for the ICRA 2026 BARN Challenge](/posts/barn-2026/): motion planning for a single robot in tight spaces.

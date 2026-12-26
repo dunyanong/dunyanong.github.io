@@ -1,5 +1,5 @@
 {%- comment -%}
-  One publication. Params: pub (an item from _data/publications.yml; optional venue_short, status, authors_short,
+  One publication. Params: pub (an item from _data/publications.yml; optional pdf, venue_short, status, authors_short,
   summary, post, and video: a silent loop shown instead of the image, which then serves as its poster)
 {%- endcomment -%}
 {%- assign pub = include.pub -%}
@@ -17,6 +17,9 @@
     <p class="pub-authors">{{ pub.authors_short | default: pub.authors | inline_md }}</p>
     <p class="pub-venue">{{ pub.venue }}</p>
     {% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}
-    {% if pub.post %}<p class="row-links"><a href="{{ pub.post | relative_url }}">Read the write-up{% include icon.html name="chevron" %}</a></p>{% endif %}
+    {% if pub.post or pub.pdf %}<p class="row-links">
+      {% if pub.post %}<a href="{{ pub.post | relative_url }}">Read the write-up{% include icon.html name="chevron" %}</a>{% endif %}
+      {% if pub.pdf %}<a href="{{ pub.pdf }}" aria-label="PDF: {{ pub.title | escape }}">PDF{% include icon.html name="external" %}</a>{% endif %}
+    </p>{% endif %}
   </div>
 </article>

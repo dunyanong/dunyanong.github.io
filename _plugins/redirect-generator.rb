@@ -20,7 +20,6 @@ module Jekyll
               <title>Redirecting…</title>
               <link rel="canonical" href="#{target}">
               <meta http-equiv="refresh" content="0; url=#{target}">
-              <meta name="robots" content="noindex">
             </head>
             <body>
               <p>This page has moved to <a href="#{target}">#{target}</a>.</p>

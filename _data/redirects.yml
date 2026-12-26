@@ -22,6 +22,8 @@
   to: /projects/
 - from: /about/
   to: /
+- from: /publications/
+  to: /research/
 - from: /archives/
   to: /writing/
 - from: /blog/

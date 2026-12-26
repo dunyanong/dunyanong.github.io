@@ -67,3 +67,17 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      # Tells Bing and the other IndexNow search engines which pages to recrawl. Never blocks a deploy.
+      - name: Notify IndexNow
+        continue-on-error: true
+        env:
+          SITE: https://dunyanong.github.io
+          KEY: fa3d70ea7358369d2888b8dc130b5656
+        run: |
+          # The three old URLs now redirect, but AI search was still citing their outdated text in Dec 2026.
+          { curl -fsS --max-time 30 "$SITE/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+'
+            for old in /about/ /posts/team-robo-icra/ /posts/sjtu-exchange/; do echo "$SITE$old"; done; } \
+            | jq -R . | jq -s --arg key "$KEY" '{host: "dunyanong.github.io", key: $key, urlList: .}' > urls.json
+          curl -sS --max-time 30 -o /dev/null -w 'IndexNow: HTTP %{http_code}\n' \
+            -H 'Content-Type: application/json; charset=utf-8' --data @urls.json https://api.indexnow.org/indexnow

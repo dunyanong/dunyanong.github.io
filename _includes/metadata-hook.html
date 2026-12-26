@@ -15,18 +15,21 @@
       "url": {{ home_url | jsonify }},
       "name": {{ site.title | jsonify }},
       "inLanguage": "en",
+      {%- if page.profile_updated %}
+      "dateModified": {{ page.profile_updated | date_to_xmlschema | jsonify }},
+      {%- endif %}
       "mainEntity": {
         "@type": "Person",
         "@id": {{ home_url | append: '#person' | jsonify }},
         "name": {{ site.author.name | jsonify }},
-        "alternateName": ["Ong Dun Yan"],
+        "alternateName": ["Ong Dun Yan", "翁敦彦"],
         "givenName": "Dun Yan",
         "familyName": "Ong",
         "description": {{ site.description | strip | jsonify }},
         "url": {{ home_url | jsonify }},
         "image": {{ site.avatar | absolute_url | jsonify }},
         "email": {{ site.social.email | prepend: 'mailto:' | jsonify }},
-        "jobTitle": "Robotics Researcher",
+        "jobTitle": "Undergraduate Researcher",
         "affiliation": [
           { "@type": "CollegeOrUniversity", "name": "Nanyang Technological University", "url": "https://www.ntu.edu.sg/" },
           {
@@ -35,9 +38,6 @@
             "url": "https://rap-lab.github.io/",
             "parentOrganization": { "@type": "CollegeOrUniversity", "name": "Shanghai Jiao Tong University", "url": "https://www.sjtu.edu.cn/" }
           }
-        ],
-        "alumniOf": [
-          { "@type": "CollegeOrUniversity", "name": "Shanghai Jiao Tong University Global College", "url": "https://gc.sjtu.edu.cn/" }
         ],
         "award": [
           "3rd place, ICRA 2026 BARN Challenge physical finals",
