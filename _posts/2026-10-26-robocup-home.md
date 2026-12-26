@@ -3,13 +3,13 @@ title: "Embodied AI for RoboCup@Home 2027: Perception and Speech for a Home Robo
 seo_title: "RoboCup@Home 2027: Robot Perception and Offline Speech in ROS 2 | Dun Yan Ong"
 description: "NTU's RoboCup@Home 2027 team, founded and led by Dun Yan Ong: free-seat detection, 6-DoF object pose with MAC registration, offline Whisper speech."
 date: 2026-10-26 12:00:00 +0800
-last_modified_at: 2026-12-25 12:00:00 +0800 # set by hand: the one-commit history hides edit dates
+last_modified_at: 2026-12-27 01:00:00 +0800 # set by hand: the one-commit history hides edit dates
 categories: [Competitions]
 tags: [robocup, perception, speech, ros2, point-cloud]
 related: [st-avl-gaze-grounding, astar-occlusion-removal] # shown under "More work"
 image:
-  path: /assets/img/projects/robocup/seat-detection-output.jpg
-  alt: "Free-seat detection running on the Galaxea R1 head camera"
+  path: /assets/img/projects/robocup/team-photo.jpg
+  alt: "Members of Team Robo at NTU"
 facts:
   - { label: Result, value: "Qualified, 92/104" }
   - { label: Role, value: "Founder and team lead" }

@@ -39,6 +39,7 @@
 /assets/img/projects/robocup/seat-detection-output.jpg: { w: 848, h: 480, avif: [480, 848] }
 /assets/img/projects/robocup/speech-poster.jpg: { w: 540, h: 960, avif: [] }
 /assets/img/projects/robocup/speech-preview-poster.jpg: { w: 640, h: 336, avif: [] }
+/assets/img/projects/robocup/team-photo.jpg: { w: 1280, h: 960, avif: [480, 800, 1280] }
 /assets/img/projects/st-avl/belief-grid-card.jpg: { w: 800, h: 420, avif: [480, 800] }
 /assets/img/projects/st-avl/belief-grid.jpg: { w: 800, h: 420, avif: [480, 800] }
 /assets/img/projects/st-avl/nav2-depth-costmap.jpg: { w: 1000, h: 750, avif: [480, 800, 1000] }

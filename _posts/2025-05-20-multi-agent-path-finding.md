@@ -41,4 +41,4 @@ _CBS on a larger arena map. Agents wait or detour exactly where their paths woul
 
 ## Why it mattered
 
-CBS assumes the map is known and the plan is executed exactly. VADER drops both assumptions: robots discover the map as they go, and they only coordinate when they meet. That work still uses a CBS variant (CBS-AA) at its core, on a graph the robots build together.
+CBS assumes the map is known and the plan is executed exactly. VADER drops both assumptions: robots discover the map as they go, and they only coordinate when they meet.
