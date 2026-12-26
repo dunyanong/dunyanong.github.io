@@ -28,7 +28,7 @@ _CBS solving a small multi-agent path finding instance._
 - **Single-agent search:** Dijkstra, A*, and space-time A*, where states carry a time step so an agent can wait.
 - **Conflict-Based Search** ([Sharon et al., 2015](https://doi.org/10.1016/j.artint.2014.11.006)), which works on two levels:
   - The **low level** plans each agent alone with space-time A*.
-  - The **high level** searches a tree of constraints. When two agents' paths conflict, it splits into two children, each forbidding one agent from the conflicting vertex or edge at that time step. It returns the optimal solution under the sum-of-costs objective.
+  - The **high level** searches a tree of constraints. When two agents' paths conflict, it splits into two children, each forbidding one agent from the conflicting vertex or edge at that time step. The algorithm is optimal under the sum-of-costs objective, but my version doesn't guarantee it: its high level compares plans by distance travelled, so time spent waiting isn't counted.
 - **MovingAI benchmark parsers** for `.map` and `.scen` files, so the solver runs on standard instances.
 - **OpenCV animation** that replays the solved paths step by step.
 - Unit tests for each search and the parsers, built with CMake.
