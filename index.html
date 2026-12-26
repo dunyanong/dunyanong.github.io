@@ -28,10 +28,12 @@ seo_title: "Dun Yan Ong (Ong Dun Yan) — AI Research, Engineering & Robotics, N
     <h2 id="about">About</h2>
     <a class="more" href="{{ '/research/' | relative_url }}">Research &amp; publications{% include icon.html name="chevron" %}</a>
   </div>
-  <div class="prose">
-    <p>I'm Dun Yan Ong (Ong Dun Yan, <span lang="zh-Hans">翁敦彦</span>), an undergraduate researcher at Shanghai Jiao Tong University's <a href="https://rap-lab.github.io/team/dunyanong/">Robotics Autonomy and Planning Lab</a>, where I work on multi-robot systems in unknown environments.</p>
-    <p>At NTU, I led Team Robo to <a href="{{ '/posts/barn-2026/' | relative_url }}">3rd place in the physical finals of the ICRA 2026 BARN Challenge</a>, and founded a <a href="{{ '/posts/robocup-home/' | relative_url }}">34-member RoboCup@Home team</a>, now qualified for 2027. I've also worked on robot perception at <a href="{{ '/posts/hyundai-camera-obstacle-detection/' | relative_url }}">Hyundai</a> and <a href="{{ '/posts/astar-occlusion-removal/' | relative_url }}">A*STAR</a>.</p>
-  </div>
+  <dl class="rows about">
+    <div><dt>Research</dt><dd>Undergraduate researcher at Shanghai Jiao Tong University's <a href="https://rap-lab.github.io/team/dunyanong/">Robotics Autonomy and Planning Lab</a>, working on multi-robot systems in unknown environments.</dd></div>
+    <div><dt>Robotics teams</dt><dd>I lead Team Robo at NTU, which placed 3rd in the physical finals of the <a href="{{ '/posts/barn-2026/' | relative_url }}">ICRA 2026 BARN Challenge</a>, and founded its 34-member <a href="{{ '/posts/robocup-home/' | relative_url }}">RoboCup@Home team</a>.</dd></div>
+    <div><dt>Industry</dt><dd>Robot perception at <a href="{{ '/posts/hyundai-camera-obstacle-detection/' | relative_url }}">Hyundai</a> (depth-camera obstacle detection) and <a href="{{ '/posts/astar-occlusion-removal/' | relative_url }}">A*STAR</a> (point-cloud segmentation).</dd></div>
+    <div><dt>Name</dt><dd>Dun Yan Ong, also written Ong Dun Yan (<span lang="zh-Hans">翁敦彦</span>).</dd></div>
+  </dl>
 </section>
 
 <section class="wrap section" aria-labelledby="news">
@@ -57,7 +59,7 @@ seo_title: "Dun Yan Ong (Ong Dun Yan) — AI Research, Engineering & Robotics, N
 
 <section class="wrap section" aria-labelledby="publications">
   <div class="section-head"><h2 id="publications">Publications</h2></div>
-  {% for pub in site.data.publications %}{% include publication.html pub=pub %}{% endfor %}
+  {% for pub in site.data.publications %}{% include publication.html pub=pub compact=true %}{% endfor %}
 </section>
 
 <section class="wrap section" aria-labelledby="experience">

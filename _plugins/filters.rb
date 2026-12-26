@@ -25,7 +25,10 @@ module SiteFilters
       score = (Array(p.data['tags']) & tags).size * 2 + (Array(p.data['categories']) & cats).size
       [-score, -p.date.to_i]
     end
-    ranked.first(count)
+    picked = Array(page['related']).map do |slug|
+      posts.find { |p| p.data['slug'] == slug } || raise("related: no post called #{slug}")
+    end
+    (picked + ranked).uniq.first(count)
   end
 
   # Rounded reading time in minutes.

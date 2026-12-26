@@ -4,6 +4,7 @@ description: "ST-AVL, a toy project with Dr. Shenghai Yuan: a Bayesian filter ov
 date: 2026-07-27 12:00:00 +0800
 categories: [Projects]
 tags: [gaze, hri, perception, ros2, point-cloud]
+related: [robocup-home, hyundai-camera-obstacle-detection] # shown under "More work"
 math: true
 mermaid: true
 facts:

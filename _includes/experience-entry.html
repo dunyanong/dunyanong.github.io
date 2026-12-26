@@ -1,6 +1,6 @@
 {%- comment -%}
   One role. Params: entry (an item from _data/experience.yml),
-  compact (true = one-line summary for the home page; otherwise the full list of points)
+  compact (true = no details, for the home page; otherwise the full list of points)
 {%- endcomment -%}
 {%- assign e = include.entry -%}
 <article class="role{% if include.compact %} role-compact{% endif %}">
@@ -11,12 +11,10 @@
   <div class="role-body">
     <h3>{% if e.url %}<a href="{{ e.url }}">{{ e.org }}</a>{% else %}{{ e.org }}{% endif %}</h3>
     <p class="role-title">{{ e.role | inline_md }}</p>
-    {% if include.compact %}
-      {% if e.summary %}<p>{{ e.summary | inline_md }}</p>{% endif %}
-    {% else %}
+    {% unless include.compact %}
       {% if e.note %}<p class="role-note">{{ e.note }}</p>{% endif %}
       {% if e.points %}<ul>{% for pt in e.points %}<li>{{ pt | inline_md }}</li>{% endfor %}</ul>{% endif %}
-    {% endif %}
+    {% endunless %}
     {% if e.post %}<p class="row-links"><a href="{{ e.post | relative_url }}" aria-label="Write-up: {{ e.org | escape }}">Write-up{% include icon.html name="chevron" %}</a></p>{% endif %}
   </div>
 </article>

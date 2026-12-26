@@ -4,6 +4,7 @@ description: "Frontier-based autonomous exploration in ROS (C++) from scratch: O
 date: 2025-10-05 16:20:00 +0800
 categories: [Projects]
 tags: [exploration, ros, octomap, cpp]
+related: [multi-agent-path-finding, barn-2026] # shown under "More work"
 mermaid: true
 facts:
   - { label: Where, value: "SJTU RAP Lab" }
@@ -44,8 +45,3 @@ Exploration ends when no frontier clusters remain.
 ## Why it mattered
 
 This is one robot exploring an unknown map. VADER, my research on decentralized multi-robot navigation in unknown environments, asks the same question for a team: each robot maps and plans on its own, and robots merge what they have seen when they meet.
-
-## Related work
-
-- [Conflict-Based Search for multi-agent path finding in C++](/posts/multi-agent-path-finding/), the other project I built from scratch at the RAP Lab.
-- [NMPC navigation for the ICRA 2026 BARN Challenge](/posts/barn-2026/), for fast local planning in tight spaces.

@@ -5,6 +5,7 @@ description: "Depth-camera obstacle detection covering 2D-LiDAR blind spots on m
 date: 2026-05-20 12:00:00 +0800
 categories: [Industry]
 tags: [rgb-d, slam, nav2, perception]
+related: [astar-occlusion-removal, barn-2026] # shown under "More work"
 image:
   path: /assets/img/experience/hmgics-team.jpg
   alt: Interns at Hyundai Motor Group Innovation Center Singapore
@@ -23,15 +24,5 @@ The mobile robots navigate with a 2D LiDAR, which only sees a single horizontal 
 
 ## What I did
 
-- Researched real-time camera-based obstacle detection using Orbbec Gemini 2 and Femto Bolt depth cameras, to cover the 2D LiDAR's blind spots on the CPU.
+- Researched real-time camera-based obstacle detection using Orbbec Gemini 2 and Femto Bolt depth cameras, to cover the 2D LiDAR's blind spots. It detected **nearly 100% of obstacles with zero false positives** across different floor conditions, at **over 15 Hz on CPU only**.
 - Worked on Cartographer SLAM, AMCL localisation and Nav2 for autonomous navigation testing, and reported trade-off analyses to Hyundai's Korea headquarters.
-
-## Results
-
-- **Nearly 100% obstacle detection success with zero false positives** across different floor conditions.
-- **Over 15 Hz on CPU only.**
-
-## Related work
-
-- [Removing a robot arm from its own point cloud with PointNet](/posts/astar-occlusion-removal/), from my internship at A*STAR.
-- [NMPC navigation for the ICRA 2026 BARN Challenge](/posts/barn-2026/), which runs on a 2D LiDAR alone.

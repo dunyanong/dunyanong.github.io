@@ -1,9 +1,11 @@
 {%- comment -%}
   One publication. Params: pub (an item from _data/publications.yml; optional pdf, venue_short, status, authors_short,
-  summary, post, and video: a silent loop shown instead of the image, which then serves as its poster)
+  summary, post, and video: a silent loop shown instead of the image, which then serves as its poster),
+  compact (true = text only, for the home page)
 {%- endcomment -%}
 {%- assign pub = include.pub -%}
-<article class="pub">
+<article class="pub{% if include.compact %} pub-compact{% endif %}">
+  {% unless include.compact %}
   <div class="row-media">
     {% if pub.video %}
       <video src="{{ pub.video | relative_url }}" poster="{{ pub.image | relative_url }}" data-autoplay muted loop playsinline preload="none" aria-label="{{ pub.image_alt | default: pub.title | escape }}"></video>
@@ -11,12 +13,13 @@
       <img src="{{ pub.image | relative_url }}" alt="{{ pub.image_alt | default: pub.title | escape }}" sizes="(min-width: 640px) 240px, 92vw">
     {% endif %}
   </div>
+  {% endunless %}
   <div class="row-text">
     <p class="row-result">{{ pub.venue_short }}{% if pub.status %} · {{ pub.status }}{% endif %}</p>
     <h3>{% if pub.post %}<a href="{{ pub.post | relative_url }}">{{ pub.title }}</a>{% else %}{{ pub.title }}{% endif %}</h3>
     <p class="pub-authors">{{ pub.authors_short | default: pub.authors | inline_md }}</p>
     <p class="pub-venue">{{ pub.venue }}</p>
-    {% if pub.summary %}<p>{{ pub.summary }}</p>{% endif %}
+    {% if pub.summary and include.compact != true %}<p>{{ pub.summary }}</p>{% endif %}
     {% if pub.post or pub.pdf %}<p class="row-links">
       {% if pub.post %}<a href="{{ pub.post | relative_url }}">Read the write-up{% include icon.html name="chevron" %}</a>{% endif %}
       {% if pub.pdf %}<a href="{{ pub.pdf }}" aria-label="PDF: {{ pub.title | escape }}">PDF{% include icon.html name="external" %}</a>{% endif %}

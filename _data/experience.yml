@@ -1,5 +1,5 @@
 # Experience page and home page data: roles (newest first), education and skills.
-# `summary` is the one-liner shown on the home page; `points` appear on the Experience page.
+# The home page shows organisation, role and dates; `points` appear on the Experience page only.
 # `logo` is a square image (128 px) shown beside the entry; `note` is an optional muted line under the role.
 research:
   - org: Shanghai Jiao Tong University
@@ -7,7 +7,6 @@ research:
     logo: /assets/img/logos/sjtu.png
     role: "Undergraduate Researcher, [Robotics Autonomy and Planning Lab](https://rap-lab.github.io/) · multi-robot systems"
     dates: Oct 2025 – Present
-    summary: "Building VADER, a decentralized multi-robot navigation framework for unknown environments (first-author paper, under review)."
     points:
       - "Supervised by [Prof. Zhongqiang (Richard) Ren](https://wonderren.github.io/), co-supervised by [Dr. Shenghai Yuan](https://scholar.google.com/citations?user=XcV_sesAAAAJ&hl=en)."
       - "Developing VADER, decentralized multi-robot navigation in unknown environments, as first author (paper under review)."
@@ -15,7 +14,6 @@ research:
     logo: /assets/img/logos/hmgics.png
     role: Robotics SLAM Intern, perception and localisation for autonomous mobile robots
     dates: Jan 2026 – May 2026
-    summary: "Camera-based obstacle detection covering 2D LiDAR blind spots: near-100% detection, zero false positives, >15 Hz on CPU."
     post: /posts/hyundai-camera-obstacle-detection/
     points:
       - "Researched real-time camera-based obstacle detection with Orbbec Gemini 2 and Femto Bolt to cover 2D LiDAR blind spots (>15 Hz, CPU only)."
@@ -26,7 +24,6 @@ research:
     logo: /assets/img/logos/artc.png
     role: "Robotics and AI Intern, [Advanced Remanufacturing and Technology Centre (ARTC)](https://www.a-star.edu.sg/artc)"
     dates: May 2025 – Aug 2025
-    summary: "Scene understanding for human–robot collision avoidance: PointNet segmentation for robot occlusion removal on a UR16e, 98.79% test accuracy, 98% IoU."
     post: /posts/astar-occlusion-removal/
     points:
       - "Designed and deployed scene-understanding algorithms on ZED 2i point clouds."
@@ -36,7 +33,6 @@ research:
     logo: /assets/img/logos/ntu.png
     role: Undergraduate Research Assistant, wireless motor system
     dates: Aug 2024 – May 2025
-    summary: "Wireless power transfer motor drive with SPWM control; President's Research Scholar."
     post: /posts/ureca-research/
     points:
       - "Supervised by Prof. Christopher H. T. Lee."
@@ -50,16 +46,14 @@ leadership:
     role: Executive Team Lead
     note: "The team began as the MLDA@EEE Robo Team and is now an independent student team, which streamlines university approvals for external robotics competitions. We continue to value its roots in MLDA@EEE."
     dates: Aug 2025 – Present
-    summary: "Led the ICRA BARN navigation team (**3rd in the physical final**). Separately, founded **Singapore's first RoboCup@Home team** (34 members), now qualified for 2027."
     points:
       - "Led an 8-member team on autonomous navigation for the [IEEE ICRA BARN Challenge 2026](https://2026.ieee-icra.org/program/competitions/#thebarnchallenge): **1st all-time in dynamic environments**, 6th in static environments, **3rd in the physical final**."
-      - "Founded and lead a **34-member embodied AI team**, **Singapore's first RoboCup@Home team**, building a home-service wheeled humanoid. **Qualified for [RoboCup@Home 2027](https://www.teamroboeee.sg/competitions/robocup-home-2027)** on the first attempt, scoring 92/104 (cutoff: 78). [Write-up](/posts/robocup-home/) · [Team Description Paper](https://www.teamroboeee.sg/papers/teamrobontu_robocup_home2027.pdf) · [qualification video](https://www.youtube.com/watch?v=DskrnVo0jPc)"
+      - "Founded and lead a **34-member RoboCup@Home team**, NTU's embodied AI team, building a home-service wheeled humanoid. **Qualified for [RoboCup@Home 2027](https://www.teamroboeee.sg/competitions/robocup-home-2027)** on the first attempt, scoring 92/104 (cutoff: 78). [Write-up](/posts/robocup-home/) · [Team Description Paper](https://www.teamroboeee.sg/papers/teamrobontu_robocup_home2027.pdf) · [qualification video](https://www.youtube.com/watch?v=DskrnVo0jPc)"
     post: /posts/barn-2026/
   - org: Team Archimedes (NTU robotics competition team)
     logo: /assets/img/logos/archimedes.png
     role: Team member, autonomous maritime systems for RobotX 2026
     dates: Jan 2025 – Oct 2025
-    summary: "Electrical CAD design and YOLO perception for NTU's autonomous surface vessel."
     points:
       - "Worked on real-time YOLO object detection for the autonomous surface vessel."
       - "CAD design of electrical components."

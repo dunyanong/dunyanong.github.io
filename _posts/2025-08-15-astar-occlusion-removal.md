@@ -5,6 +5,7 @@ description: "Removing a UR16e robot arm from its own point cloud with PointNet 
 date: 2025-08-15 12:00:00 +0800
 categories: [Industry]
 tags: [point-cloud, pointnet, pytorch, pcl, kinematics]
+related: [hyundai-camera-obstacle-detection, robocup-home] # shown under "More work"
 image:
   path: /assets/img/experience/astar-artc-team.jpg
   alt: Interns at the A*STAR Advanced Remanufacturing and Technology Centre
@@ -24,14 +25,5 @@ To keep people safe around a robot arm, a camera watches the workspace. But the 
 ## What I did
 
 - Designed and deployed scene-understanding algorithms on ZED 2i stereo camera point clouds.
-- Developed a PointNet (PyTorch) semantic segmentation model for robot occlusion removal, trained on a custom 583-sample dataset.
+- Developed a PointNet (PyTorch) semantic segmentation model for robot occlusion removal, trained on a custom 583-sample dataset. It reached **98.79% test accuracy** and **98% IoU**.
 - Applied forward and inverse kinematics to generate UR16e arm meshes and align them with the point cloud data, using the Point Cloud Library (PCL).
-
-## Results
-
-- **98.79% test accuracy** and **98% IoU** for the segmentation model.
-
-## Related work
-
-- [Depth-camera obstacle detection for 2D-LiDAR blind spots](/posts/hyundai-camera-obstacle-detection/), from my internship at Hyundai.
-- [Free-seat detection and 6-DoF object pose from point clouds](/posts/robocup-home/), for our RoboCup@Home robot.

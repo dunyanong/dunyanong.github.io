@@ -4,6 +4,7 @@ description: "URECA research at NTU: a simulated wireless power transfer link dr
 date: 2024-08-19 15:30:00 +0800
 categories: [Research]
 tags: [wireless-power-transfer, motor-control, simulation]
+related: [automatic-volume-control-amplifier, hyundai-camera-obstacle-detection] # shown under "More work"
 facts:
   - { label: Award, value: "President's Research Scholar" }
   - { label: Supervisor, value: "Prof. Christopher H. T. Lee" }

@@ -29,8 +29,8 @@
   short: BARN Challenge
   items:
     - name: NMPC Navigation Stack
-      metric: "3rd · ICRA 2026 final"
-      summary: "Nonlinear MPC in acados that handles static walls and tracked moving obstacles in one optimisation. 3rd in the physical finals at ICRA 2026, Vienna."
+      metric: "Ran in the ICRA 2026 final"
+      summary: "Nonlinear MPC in acados that handles static walls and tracked moving obstacles in one optimisation, on a Clearpath Jackal."
       stack: [C++, acados, ROS, Optimal Control]
       repo: https://github.com/Team-Robo/core-mode_switching_mpc_2026
       post: /posts/barn-2026/
@@ -78,7 +78,6 @@
       post: /posts/robocup-home/
       video: /assets/img/projects/robocup/mac-registration.mp4
       poster: /assets/img/projects/robocup/mac-registration-poster.jpg
-      featured: true
       diagram: true
     - name: Offline Speech Recognition
       metric: "Fully offline"
@@ -88,7 +87,6 @@
       post: /posts/robocup-home/
       video: /assets/img/projects/robocup/speech-preview.mp4
       poster: /assets/img/projects/robocup/speech-preview-poster.jpg
-      featured: true
     - name: Self-Built Wheeled Humanoid
       summary: "Hardware by Aqid, Jing Yang and the hardware team: our own robot, with a mecanum base, a vertical lift and two OpenArm arms, alongside the Galaxea R1 we develop on today."
       stack: [CAD, Hardware]
@@ -115,14 +113,13 @@
   items:
     - name: Camera Obstacle Detection (Hyundai)
       metric: "~100% detection, 0 FP"
-      summary: "Covers 2D-LiDAR blind spots with a depth camera: nearly 100% detection, zero false positives, over 15 Hz on CPU."
+      summary: "Covers 2D-LiDAR blind spots with a depth camera, in real time (over 15 Hz) on the robot's CPU."
       stack: [RGB-D, SLAM, Nav2]
       post: /posts/hyundai-camera-obstacle-detection/
       image: /assets/img/projects/industry/hmgics-card.jpg
-      featured: true
     - name: Robot Self-Occlusion Removal (A*STAR)
       metric: "98.79% accuracy, 98% IoU"
-      summary: "PointNet segmentation that removes a UR16e arm from its own point cloud for human–robot collision avoidance: 98.79% accuracy, 98% IoU."
+      summary: "PointNet segmentation that removes a UR16e arm from its own point cloud for human–robot collision avoidance."
       stack: [PyTorch, PointNet, PCL, ROS]
       post: /posts/astar-occlusion-removal/
       image: /assets/img/projects/industry/astar-card.jpg

@@ -6,6 +6,7 @@ date: 2026-10-26 12:00:00 +0800
 last_modified_at: 2026-12-25 12:00:00 +0800 # set by hand: the one-commit history hides edit dates
 categories: [Competitions]
 tags: [robocup, perception, speech, ros2, point-cloud]
+related: [st-avl-gaze-grounding, astar-occlusion-removal] # shown under "More work"
 image:
   path: /assets/img/projects/robocup/seat-detection-output.jpg
   alt: "Free-seat detection running on the Galaxea R1 head camera"
@@ -16,7 +17,7 @@ facts:
   - { label: Stack, value: "ROS 2, Jetson AGX Orin" }
 ---
 
-[RoboCup@Home](https://athome.robocup.org/) is an embodied AI benchmark. A service robot has to perceive a real home, understand the people in it and act: greet guests, fetch objects, follow people and hold a conversation. I founded and lead NTU's 34-member embodied AI team, **Singapore's first RoboCup@Home team**. In December 2026 we **qualified for RoboCup@Home 2027** on our first attempt, scoring **92/104** (cutoff: 78). We compete in the Open Platform League in Nuremberg, Germany, on 15–21 June 2027. This page covers our two robots and the parts of the software stack I built.
+[RoboCup@Home](https://athome.robocup.org/) is an embodied AI benchmark. A service robot has to perceive a real home, understand the people in it and act: greet guests, fetch objects, follow people and hold a conversation. I founded and lead **NTU's 34-member RoboCup@Home team**, which works on embodied AI. In December 2026 we **qualified for RoboCup@Home 2027** on our first attempt, scoring **92/104** (cutoff: 78). We compete in the Open Platform League in Nuremberg, Germany, on 15–21 June 2027. This page covers our two robots and the parts of the software stack I built.
 
 **Team links:** [team website](https://www.teamroboeee.sg) · [RoboCup@Home 2027 page](https://www.teamroboeee.sg/competitions/robocup-home-2027) · [Team Description Paper (PDF)](https://www.teamroboeee.sg/papers/teamrobontu_robocup_home2027.pdf) · [qualification video](https://www.youtube.com/watch?v=DskrnVo0jPc) · [software releases](https://team-robo.github.io/web-software_release/)
 
@@ -117,9 +118,4 @@ Khiem Nguyen built the first version, including the interruption. I later rewrot
 
 ## My role
 
-The self-built robot is the work of **Aqid, Jing Yang and the hardware team**. Thank you. My own contributions:
-
-- Lead the 34-member team, coordinating the perception, manipulation, navigation and speech sub-teams.
-- Built the free-seat detector and the MAC pose estimator.
-- Co-developed the offline speech-recognition pipeline, including the beamformer, and rewrote the text-to-speech system in C++.
-- Maintain the robot bring-up tools (one supervised tmux session for the R1 drivers, plus a battery monitor).
+I lead the team, coordinating the perception, manipulation, navigation and speech sub-teams. I built the free-seat detector and the MAC pose estimator, and co-developed the speech recognition, including the beamformer. I also maintain the robot bring-up tools: one supervised tmux session for the R1 drivers, plus a battery monitor.

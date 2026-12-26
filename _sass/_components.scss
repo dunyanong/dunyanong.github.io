@@ -418,7 +418,7 @@
   margin-top: 0.5rem;
 }
 
-.skills > div {
+.rows > div {
   display: grid;
   grid-template-columns: 13rem minmax(0, 1fr);
   gap: 0.25rem var(--s4);
@@ -751,4 +751,23 @@
 .section > .prose,
 .theme > .prose {
   margin-inline: 0;
+}
+
+/* Publications on the home page: text only, so the text takes the full width */
+.pub-compact {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* About: quiet labels and dark text, like News */
+.about > div {
+  dt {
+    color: var(--muted);
+    font-size: var(--t-small);
+    font-weight: 400;
+    line-height: 1.6rem;
+  }
+
+  dd {
+    color: inherit;
+  }
 }

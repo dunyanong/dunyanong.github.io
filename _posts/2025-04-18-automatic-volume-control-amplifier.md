@@ -4,6 +4,7 @@ description: "A breadboard audio amplifier with closed-loop volume control on an
 date: 2025-04-18 20:00:00 +0800
 categories: [Projects]
 tags: [analog-circuits, stm32, micropython, control]
+related: [ureca-research, st-avl-gaze-grounding] # shown under "More work"
 mermaid: true
 slug: automatic-volume-control-amplifier
 facts:
