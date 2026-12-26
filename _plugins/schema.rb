@@ -2,7 +2,7 @@
 #
 # Tidies the JSON-LD written by jekyll-seo-tag after each page is rendered:
 # - the author of every page points at the one Person described on the home page (#person)
-# - "imageObject" becomes "ImageObject", the spelling schema.org defines
+# - "imageObject" becomes "ImageObject", and its "alt" becomes "caption", the names schema.org defines
 
 require 'json'
 
@@ -17,6 +17,7 @@ module SiteSchema
     when Hash
       out = node.transform_values { |v| fix(v, name, person_id) }
       out['@type'] = 'ImageObject' if out['@type'] == 'imageObject'
+      out['caption'] = out.delete('alt') if out['@type'] == 'ImageObject' && out['alt']
       out['@id'] ||= person_id if out['@type'] == 'Person' && out['name'] == name
       out
     else node
